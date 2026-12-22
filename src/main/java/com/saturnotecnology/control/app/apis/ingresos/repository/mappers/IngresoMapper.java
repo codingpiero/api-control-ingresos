@@ -17,11 +17,11 @@ public class IngresoMapper implements RowMapper<IngresoModel>{
                 rs.getString("tipo_ingreso"),
                 rs.getString("tipo_documento"),
                 rs.getString("numero_documento"),
-                rs.getString("nombres"),
-                rs.getString("apellidos"),
+                rs.getString("nombres_visita"),
+                rs.getString("apellidos_visita"),
                 rs.getString("placa"),
-                rs.getString("motivo"),
-                rs.getString("direccion_destino"),
+                rs.getString("motivo_ingreso"),
+                rs.getString("direccion_visita"),
                 rs.getString("observaciones"),
                 rs.getObject("fecha_ingreso", OffsetDateTime.class)
         );

@@ -1,13 +1,17 @@
 package com.saturnotecnology.control.app.apis.ingresos.rest;
 
 import com.saturnotecnology.control.app.apis.ingresos.repository.model.IngresoModel;
+import com.saturnotecnology.control.app.apis.ingresos.repository.model.ListIngresoModel;
 import com.saturnotecnology.control.app.apis.ingresos.rest.dto.IngresoRequest;
 import com.saturnotecnology.control.app.apis.ingresos.service.IngresoService;
+import com.saturnotecnology.control.app.apis.ingresos.service.Pagination;
 import com.saturnotecnology.control.app.global.response.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/ingresos")
@@ -19,8 +23,10 @@ public class RestIngreso {
     }
 
     @GetMapping
-    public String listar(){
-        return "listar ingresos";
+    public ResponseEntity<ApiResponse<Pagination<ListIngresoModel>>> listar(@RequestParam(defaultValue = "1") Integer page,
+                                                          @RequestParam(defaultValue = "10") Integer limit){
+        Pagination<ListIngresoModel> info =  serv.listarIngresos(page,limit);
+        return ResponseEntity.ok(ApiResponse.ok(info,"Se encontraron resultados."));
     }
 
     @GetMapping("/{id}")

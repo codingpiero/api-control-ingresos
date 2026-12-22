@@ -3,10 +3,13 @@ package com.saturnotecnology.control.app.apis.ingresos.service;
 import com.saturnotecnology.control.app.apis.ingresos.repository.IngresoRepository;
 import com.saturnotecnology.control.app.apis.ingresos.repository.model.CrearIngresoModel;
 import com.saturnotecnology.control.app.apis.ingresos.repository.model.IngresoModel;
+import com.saturnotecnology.control.app.apis.ingresos.repository.model.ListIngresoModel;
 import com.saturnotecnology.control.app.apis.ingresos.rest.dto.IngresoRequest;
 import com.saturnotecnology.control.app.global.error.AppException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class IngresoService {
@@ -15,19 +18,33 @@ public class IngresoService {
         this.repo = repo;
     }
 
+    public Pagination<ListIngresoModel> listarIngresos(Integer page, Integer limit){
+        if(page == null || limit == null){
+            throw new AppException(HttpStatus.BAD_REQUEST,"INVALID_REQUEST","No ha enviado el page o limit.");
+        }
+        Long totalRegistros = repo.totalRegistros();
+        int totalPaginas = (int) Math.ceil( ((double) totalRegistros / limit));
+        if (page > totalPaginas){
+            throw new AppException(HttpStatus.BAD_REQUEST,"INVALID_REQUEST","Pagina invalida.");
+        }
+        int offset = ((page - 1) * limit);
+        List<ListIngresoModel> list = repo.listar(offset,limit);
+        return new Pagination<ListIngresoModel>(totalRegistros,totalPaginas,page,limit,list);
+    }
     public IngresoModel getIngreso(String id ){
         int codigo = validarNumber(id);
         return repo.get(codigo).orElseThrow(() -> new AppException(HttpStatus.NOT_FOUND,"NOT_FOUND","Recurso no encontrado."));
     }
     public void guardarIngreso(IngresoRequest request){
+
         String tipoIngreso = cleanStringUpper(request.tipoIngreso());
         String tipoDocumento = cleanStringUpper(request.tipoDocumento());
         String numeroDocumento = cleanStringUpper(request.numeroDocumento());
-        String nombres = cleanStringLower(request.nombres());
-        String apellidos = cleanStringLower(request.apellidos());
+        String nombresVisita = cleanStringLower(request.nombresVisita());
+        String apellidosVisita = cleanStringLower(request.apellidosVisita());
         String placa = cleanStringUpper(request.placa());
-        String motivo = cleanStringLower(request.motivo());
-        String direccionDestino = cleanStringLower(request.direccionDestino());
+        String motivoIngreso = cleanStringLower(request.motivoIngreso());
+        String direccionVisita = cleanStringLower(request.direccionVisita());
         String observaciones = cleanStringLower(request.observaciones());
 
         if(!"PEATONAL".equals(tipoIngreso) && !"VEHICULAR".equals(tipoIngreso)){
@@ -48,13 +65,12 @@ public class IngresoService {
         nuevoIngreso.setTipoIngreso(tipoIngreso);
         nuevoIngreso.setTipoDocumento(tipoDocumento);
         nuevoIngreso.setNumeroDocumento(numeroDocumento);
-        nuevoIngreso.setNombres(nombres);
-        nuevoIngreso.setApellidos(apellidos);
+        nuevoIngreso.setNombresVisita(nombresVisita);
+        nuevoIngreso.setApellidosVisita(apellidosVisita);
         nuevoIngreso.setPlaca(placa);
-        nuevoIngreso.setMotivo(motivo);
-        nuevoIngreso.setDireccionDestino(direccionDestino);
+        nuevoIngreso.setMotivoIngreso(motivoIngreso);
+        nuevoIngreso.setDireccionVisita(direccionVisita);
         nuevoIngreso.setObservaciones(observaciones);
-
         repo.guardar(nuevoIngreso);
     }
     public void removeIngreso(String id){

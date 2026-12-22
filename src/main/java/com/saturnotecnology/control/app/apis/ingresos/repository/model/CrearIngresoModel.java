@@ -4,26 +4,26 @@ public class CrearIngresoModel {
     String tipoIngreso;
     String tipoDocumento;
     String numeroDocumento;
-    String nombres;
-    String apellidos;
+    String nombresVisita;
+    String apellidosVisita;
     String placa;
-    String motivo;
-    String direccionDestino;
+    String motivoIngreso;
+    String direccionVisita;
     String observaciones;
 
     public CrearIngresoModel() {
     }
 
-    public CrearIngresoModel(String tipoDocumento, String tipoIngreso, String numeroDocumento, String nombres, String apellidos, String placa, String motivo, String direccionDestino, String observaciones) {
+    public CrearIngresoModel(String observaciones, String direccionVisita, String motivoIngreso, String placa, String apellidosVisita, String nombresVisita, String numeroDocumento, String tipoDocumento, String tipoIngreso) {
+        this.observaciones = observaciones;
+        this.direccionVisita = direccionVisita;
+        this.motivoIngreso = motivoIngreso;
+        this.placa = placa;
+        this.apellidosVisita = apellidosVisita;
+        this.nombresVisita = nombresVisita;
+        this.numeroDocumento = numeroDocumento;
         this.tipoDocumento = tipoDocumento;
         this.tipoIngreso = tipoIngreso;
-        this.numeroDocumento = numeroDocumento;
-        this.nombres = nombres;
-        this.apellidos = apellidos;
-        this.placa = placa;
-        this.motivo = motivo;
-        this.direccionDestino = direccionDestino;
-        this.observaciones = observaciones;
     }
 
     public String getTipoIngreso() {
@@ -34,36 +34,28 @@ public class CrearIngresoModel {
         this.tipoIngreso = tipoIngreso;
     }
 
-    public String getTipoDocumento() {
-        return tipoDocumento;
+    public String getObservaciones() {
+        return observaciones;
     }
 
-    public void setTipoDocumento(String tipoDocumento) {
-        this.tipoDocumento = tipoDocumento;
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
     }
 
-    public String getNumeroDocumento() {
-        return numeroDocumento;
+    public String getDireccionVisita() {
+        return direccionVisita;
     }
 
-    public void setNumeroDocumento(String numeroDocumento) {
-        this.numeroDocumento = numeroDocumento;
+    public void setDireccionVisita(String direccionVisita) {
+        this.direccionVisita = direccionVisita;
     }
 
-    public String getNombres() {
-        return nombres;
+    public String getMotivoIngreso() {
+        return motivoIngreso;
     }
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
-
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
+    public void setMotivoIngreso(String motivoIngreso) {
+        this.motivoIngreso = motivoIngreso;
     }
 
     public String getPlaca() {
@@ -74,41 +66,49 @@ public class CrearIngresoModel {
         this.placa = placa;
     }
 
-    public String getMotivo() {
-        return motivo;
+    public String getApellidosVisita() {
+        return apellidosVisita;
     }
 
-    public void setMotivo(String motivo) {
-        this.motivo = motivo;
+    public void setApellidosVisita(String apellidosVisita) {
+        this.apellidosVisita = apellidosVisita;
     }
 
-    public String getDireccionDestino() {
-        return direccionDestino;
+    public String getNombresVisita() {
+        return nombresVisita;
     }
 
-    public void setDireccionDestino(String direccionDestino) {
-        this.direccionDestino = direccionDestino;
+    public void setNombresVisita(String nombresVisita) {
+        this.nombresVisita = nombresVisita;
     }
 
-    public String getObservaciones() {
-        return observaciones;
+    public String getNumeroDocumento() {
+        return numeroDocumento;
     }
 
-    public void setObservaciones(String observaciones) {
-        this.observaciones = observaciones;
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getTipoDocumento() {
+        return tipoDocumento;
+    }
+
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
     }
 
     @Override
     public String toString() {
-        return "Ingreso{" +
+        return "CrearIngresoModel{" +
                 "tipoIngreso='" + tipoIngreso + '\'' +
                 ", tipoDocumento='" + tipoDocumento + '\'' +
                 ", numeroDocumento='" + numeroDocumento + '\'' +
-                ", nombres='" + nombres + '\'' +
-                ", apellidos='" + apellidos + '\'' +
+                ", nombresVisita='" + nombresVisita + '\'' +
+                ", apellidosVisita='" + apellidosVisita + '\'' +
                 ", placa='" + placa + '\'' +
-                ", motivo='" + motivo + '\'' +
-                ", direccionDestino='" + direccionDestino + '\'' +
+                ", motivoIngreso='" + motivoIngreso + '\'' +
+                ", direccionVisita='" + direccionVisita + '\'' +
                 ", observaciones='" + observaciones + '\'' +
                 '}';
     }

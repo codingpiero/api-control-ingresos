@@ -7,10 +7,10 @@ public record IngresoRequest (
         String tipoIngreso,
         String tipoDocumento,
         String numeroDocumento,
-        String nombres,
-        String apellidos,
+        String nombresVisita,
+        String apellidosVisita,
         String placa,
-        String motivo,
-        String direccionDestino,
+        String motivoIngreso,
+        String direccionVisita,
         String observaciones)
 { }

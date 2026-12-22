@@ -1,8 +1,10 @@
 package com.saturnotecnology.control.app.apis.ingresos.repository;
 
 import com.saturnotecnology.control.app.apis.ingresos.repository.mappers.IngresoMapper;
+import com.saturnotecnology.control.app.apis.ingresos.repository.mappers.ListIngresoMapper;
 import com.saturnotecnology.control.app.apis.ingresos.repository.model.CrearIngresoModel;
 import com.saturnotecnology.control.app.apis.ingresos.repository.model.IngresoModel;
+import com.saturnotecnology.control.app.apis.ingresos.repository.model.ListIngresoModel;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -13,11 +15,40 @@ import java.util.Optional;
 public class IngresoRepository {
     private final JdbcTemplate jdbc;
     private final IngresoMapper ingresoMapper;
-    public IngresoRepository(JdbcTemplate jdbc,IngresoMapper ingresoMapper){
+    private final ListIngresoMapper listIngresoMapper;
+    public IngresoRepository(JdbcTemplate jdbc,IngresoMapper ingresoMapper,ListIngresoMapper listIngresoMapper){
         this.jdbc = jdbc;
         this.ingresoMapper = ingresoMapper;
+        this.listIngresoMapper = listIngresoMapper;
     }
-
+    public List<ListIngresoModel> listar(int offset, int limit){
+        String sql = """ 
+                SELECT
+                id,
+                tipo_ingreso,
+                tipo_documento,
+                numero_documento,
+                nombres_visita,
+                apellidos_visita,
+                placa,
+                CONCAT(direccion_visita,', ',motivo_ingreso) as informacion_ingreso
+                from
+                control.ingresos
+                ORDER BY 
+                fecha_ingreso DESC
+                OFFSET ? LIMIT ? 
+                """;
+        return jdbc.query(sql,listIngresoMapper,offset,limit);
+    }
+    public Long totalRegistros(){
+        String sql  = """
+                SELECT 
+                COUNT(*)
+                FROM 
+                control.ingresos
+                """;
+        return jdbc.queryForObject(sql,Long.class);
+    }
     public Optional<IngresoModel> get(int codigo){
         String sql = """
                 SELECT 
@@ -25,11 +56,11 @@ public class IngresoRepository {
                 tipo_ingreso,
                 tipo_documento,
                 numero_documento,
-                nombres,
-                apellidos,
+                nombres_visita,
+                apellidos_visita,
                 placa,
-                motivo,
-                direccion_destino,
+                motivo_ingreso,
+                direccion_visita,
                 observaciones,
                 fecha_ingreso
                 FROM 
@@ -47,28 +78,26 @@ public class IngresoRepository {
             (tipo_ingreso,
              tipo_documento,
              numero_documento,
-             nombres,
-             apellidos,
+             nombres_visita,
+             apellidos_visita,
              placa,
-             motivo,
-             direccion_destino,
-             observaciones,
-             created_by)
+             motivo_ingreso,
+             direccion_visita,
+             observaciones)
             VALUES
-            (?, ?, ?, ?, ?, ?, ?, ?, ?,?)
+            (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
         jdbc.update(
                 sql,
                 data.getTipoIngreso(),
                 data.getTipoDocumento(),
                 data.getNumeroDocumento(),
-                data.getNombres(),
-                data.getApellidos(),
+                data.getNombresVisita(),
+                data.getApellidosVisita(),
                 data.getPlaca(),
-                data.getMotivo(),
-                data.getDireccionDestino(),
-                data.getObservaciones(),
-                "system"
+                data.getMotivoIngreso(),
+                data.getDireccionVisita(),
+                data.getObservaciones()
         );
     }
     public int delete(int codigo){

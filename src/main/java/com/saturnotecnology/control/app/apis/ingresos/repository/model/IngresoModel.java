@@ -7,93 +7,37 @@ public class IngresoModel {
     private String tipoIngreso;
     private String tipoDocumento;
     private String numeroDocumento;
-    private String nombres;
-    private String apellidos;
+    private String nombres_visita;
+    private String apellidos_visita;
     private String placa;
-    private String motivo;
-    private String direccionDestino;
+    private String motivo_ingreso;
+    private String direccionVisita;
     private String observaciones;
     private OffsetDateTime fechaIngreso;
 
     public IngresoModel() {
     }
 
-    public IngresoModel(Long id, String tipoIngreso, String numeroDocumento, String tipoDocumento, String nombres, String apellidos, String placa, String motivo, String direccionDestino, String observaciones,OffsetDateTime fechaIngreso) {
+    public IngresoModel(Long id,String tipoIngreso, String tipoDocumento, String numeroDocumento, String nombres_visita, String apellidos_visita, String placa, String motivo_ingreso, String direccionVisita, String observaciones, OffsetDateTime fechaIngreso) {
         this.id = id;
         this.tipoIngreso = tipoIngreso;
-        this.numeroDocumento = numeroDocumento;
         this.tipoDocumento = tipoDocumento;
-        this.nombres = nombres;
-        this.apellidos = apellidos;
+        this.numeroDocumento = numeroDocumento;
+        this.nombres_visita = nombres_visita;
+        this.apellidos_visita = apellidos_visita;
         this.placa = placa;
-        this.motivo = motivo;
-        this.direccionDestino = direccionDestino;
+        this.motivo_ingreso = motivo_ingreso;
+        this.direccionVisita = direccionVisita;
         this.observaciones = observaciones;
         this.fechaIngreso = fechaIngreso;
     }
 
-    public String getObservaciones() {
-        return observaciones;
+    public Long getId() {
+        return id;
     }
 
-    public void setObservaciones(String observaciones) {
-        this.observaciones = observaciones;
-    }
-
-    public String getDireccionDestino() {
-        return direccionDestino;
-    }
-
-    public void setDireccionDestino(String direccionDestino) {
-        this.direccionDestino = direccionDestino;
-    }
-
-    public String getMotivo() {
-        return motivo;
-    }
-
-    public void setMotivo(String motivo) {
-        this.motivo = motivo;
-    }
-
-    public String getPlaca() {
-        return placa;
-    }
-
-    public void setPlaca(String placa) {
-        this.placa = placa;
-    }
-
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
-    }
-
-    public String getNombres() {
-        return nombres;
-    }
-
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
-
-    public String getNumeroDocumento() {
-        return numeroDocumento;
-    }
-
-    public void setNumeroDocumento(String numeroDocumento) {
-        this.numeroDocumento = numeroDocumento;
-    }
-
-    public String getTipoDocumento() {
-        return tipoDocumento;
-    }
-
-    public void setTipoDocumento(String tipoDocumento) {
-        this.tipoDocumento = tipoDocumento;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTipoIngreso() {
@@ -104,12 +48,68 @@ public class IngresoModel {
         this.tipoIngreso = tipoIngreso;
     }
 
-    public Long getId() {
-        return id;
+    public String getTipoDocumento() {
+        return tipoDocumento;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getNombres_visita() {
+        return nombres_visita;
+    }
+
+    public void setNombres_visita(String nombres_visita) {
+        this.nombres_visita = nombres_visita;
+    }
+
+    public String getApellidos_visita() {
+        return apellidos_visita;
+    }
+
+    public void setApellidos_visita(String apellidos_visita) {
+        this.apellidos_visita = apellidos_visita;
+    }
+
+    public String getMotivo_ingreso() {
+        return motivo_ingreso;
+    }
+
+    public void setMotivo_ingreso(String motivo_ingreso) {
+        this.motivo_ingreso = motivo_ingreso;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public String getDireccionVisita() {
+        return direccionVisita;
+    }
+
+    public void setDireccionVisita(String direccionVisita) {
+        this.direccionVisita = direccionVisita;
+    }
+
+    public String getObservaciones() {
+        return observaciones;
+    }
+
+    public void setObservaciones(String observaciones) {
+        this.observaciones = observaciones;
     }
 
     public OffsetDateTime getFechaIngreso() {
@@ -127,11 +127,11 @@ public class IngresoModel {
                 ", tipoIngreso='" + tipoIngreso + '\'' +
                 ", tipoDocumento='" + tipoDocumento + '\'' +
                 ", numeroDocumento='" + numeroDocumento + '\'' +
-                ", nombres='" + nombres + '\'' +
-                ", apellidos='" + apellidos + '\'' +
+                ", nombres_visita='" + nombres_visita + '\'' +
+                ", apellidos_visita='" + apellidos_visita + '\'' +
                 ", placa='" + placa + '\'' +
-                ", motivo='" + motivo + '\'' +
-                ", direccionDestino='" + direccionDestino + '\'' +
+                ", motivo_ingreso='" + motivo_ingreso + '\'' +
+                ", direccionVisita='" + direccionVisita + '\'' +
                 ", observaciones='" + observaciones + '\'' +
                 ", fechaIngreso=" + fechaIngreso +
                 '}';
