@@ -1,5 +1,7 @@
 package com.saturnotecnology.control.app.apis.ingresos.repository.model;
 
+import java.time.OffsetDateTime;
+
 public class ListIngresoModel {
     private Long id;
     private String tipoIngreso;
@@ -9,16 +11,24 @@ public class ListIngresoModel {
     private String apellidosVisita;
     private String placa;
     private String informacionIngreso;
+    private OffsetDateTime fechaIngreso;
+    private OffsetDateTime fechaSalida;
 
     public ListIngresoModel() {
     }
 
-    public ListIngresoModel(Long id,String tipoIngreso,String tipoDocumento,
-                            String numeroDocumento,
-                            String nombresVisita,
-                            String apellidosVisita,
-                            String placa,
-                            String informacionIngreso) {
+    public ListIngresoModel(
+            Long id,
+            String tipoIngreso,
+            String tipoDocumento,
+            String numeroDocumento,
+            String nombresVisita,
+            String apellidosVisita,
+            String placa,
+            String informacionIngreso,
+            OffsetDateTime fechaIngreso,
+            OffsetDateTime fechaSalida
+    ) {
         this.id = id;
         this.tipoIngreso = tipoIngreso;
         this.tipoDocumento = tipoDocumento;
@@ -27,54 +37,16 @@ public class ListIngresoModel {
         this.apellidosVisita = apellidosVisita;
         this.placa = placa;
         this.informacionIngreso = informacionIngreso;
+        this.fechaIngreso = fechaIngreso;
+        this.fechaSalida = fechaSalida;
     }
 
-    public String getInformacionIngreso() {
-        return informacionIngreso;
+    public Long getId() {
+        return id;
     }
 
-    public void setInformacionIngreso(String informacionIngreso) {
-        this.informacionIngreso = informacionIngreso;
-    }
-
-    public String getPlaca() {
-        return placa;
-    }
-
-    public void setPlaca(String placa) {
-        this.placa = placa;
-    }
-
-    public String getApellidosVisita() {
-        return apellidosVisita;
-    }
-
-    public void setApellidosVisita(String apellidosVisita) {
-        this.apellidosVisita = apellidosVisita;
-    }
-
-    public String getNombresVisita() {
-        return nombresVisita;
-    }
-
-    public void setNombresVisita(String nombresVisita) {
-        this.nombresVisita = nombresVisita;
-    }
-
-    public String getNumeroDocumento() {
-        return numeroDocumento;
-    }
-
-    public void setNumeroDocumento(String numeroDocumento) {
-        this.numeroDocumento = numeroDocumento;
-    }
-
-    public String getTipoDocumento() {
-        return tipoDocumento;
-    }
-
-    public void setTipoDocumento(String tipoDocumento) {
-        this.tipoDocumento = tipoDocumento;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTipoIngreso() {
@@ -85,12 +57,68 @@ public class ListIngresoModel {
         this.tipoIngreso = tipoIngreso;
     }
 
-    public Long getId() {
-        return id;
+    public String getTipoDocumento() {
+        return tipoDocumento;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setTipoDocumento(String tipoDocumento) {
+        this.tipoDocumento = tipoDocumento;
+    }
+
+    public String getNumeroDocumento() {
+        return numeroDocumento;
+    }
+
+    public void setNumeroDocumento(String numeroDocumento) {
+        this.numeroDocumento = numeroDocumento;
+    }
+
+    public String getNombresVisita() {
+        return nombresVisita;
+    }
+
+    public void setNombresVisita(String nombresVisita) {
+        this.nombresVisita = nombresVisita;
+    }
+
+    public String getApellidosVisita() {
+        return apellidosVisita;
+    }
+
+    public void setApellidosVisita(String apellidosVisita) {
+        this.apellidosVisita = apellidosVisita;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public String getInformacionIngreso() {
+        return informacionIngreso;
+    }
+
+    public void setInformacionIngreso(String informacionIngreso) {
+        this.informacionIngreso = informacionIngreso;
+    }
+
+    public OffsetDateTime getFechaIngreso() {
+        return fechaIngreso;
+    }
+
+    public void setFechaIngreso(OffsetDateTime fechaIngreso) {
+        this.fechaIngreso = fechaIngreso;
+    }
+
+    public OffsetDateTime getFechaSalida() {
+        return fechaSalida;
+    }
+
+    public void setFechaSalida(OffsetDateTime fechaSalida) {
+        this.fechaSalida = fechaSalida;
     }
 
     @Override
@@ -104,6 +132,8 @@ public class ListIngresoModel {
                 ", apellidosVisita='" + apellidosVisita + '\'' +
                 ", placa='" + placa + '\'' +
                 ", informacionIngreso='" + informacionIngreso + '\'' +
+                ", fechaIngreso=" + fechaIngreso +
+                ", fechaSalida=" + fechaSalida +
                 '}';
     }
 }

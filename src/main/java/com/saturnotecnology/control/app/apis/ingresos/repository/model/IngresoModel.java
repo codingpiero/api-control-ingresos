@@ -7,29 +7,44 @@ public class IngresoModel {
     private String tipoIngreso;
     private String tipoDocumento;
     private String numeroDocumento;
-    private String nombres_visita;
-    private String apellidos_visita;
+    private String nombresVisita;
+    private String apellidosVisita;
     private String placa;
-    private String motivo_ingreso;
+    private String motivoIngreso;
     private String direccionVisita;
     private String observaciones;
     private OffsetDateTime fechaIngreso;
+    private OffsetDateTime fechaSalida;
 
     public IngresoModel() {
     }
 
-    public IngresoModel(Long id,String tipoIngreso, String tipoDocumento, String numeroDocumento, String nombres_visita, String apellidos_visita, String placa, String motivo_ingreso, String direccionVisita, String observaciones, OffsetDateTime fechaIngreso) {
+    public IngresoModel(
+            Long id,
+            String tipoIngreso,
+            String tipoDocumento,
+            String numeroDocumento,
+            String nombresVisita,
+            String apellidosVisita,
+            String placa,
+            String motivoIngreso,
+            String direccionVisita,
+            String observaciones,
+            OffsetDateTime fechaIngreso,
+            OffsetDateTime fechaSalida
+    ) {
         this.id = id;
         this.tipoIngreso = tipoIngreso;
         this.tipoDocumento = tipoDocumento;
         this.numeroDocumento = numeroDocumento;
-        this.nombres_visita = nombres_visita;
-        this.apellidos_visita = apellidos_visita;
+        this.nombresVisita = nombresVisita;
+        this.apellidosVisita = apellidosVisita;
         this.placa = placa;
-        this.motivo_ingreso = motivo_ingreso;
+        this.motivoIngreso = motivoIngreso;
         this.direccionVisita = direccionVisita;
         this.observaciones = observaciones;
         this.fechaIngreso = fechaIngreso;
+        this.fechaSalida = fechaSalida;
     }
 
     public Long getId() {
@@ -64,28 +79,20 @@ public class IngresoModel {
         this.numeroDocumento = numeroDocumento;
     }
 
-    public String getNombres_visita() {
-        return nombres_visita;
+    public String getNombresVisita() {
+        return nombresVisita;
     }
 
-    public void setNombres_visita(String nombres_visita) {
-        this.nombres_visita = nombres_visita;
+    public void setNombresVisita(String nombresVisita) {
+        this.nombresVisita = nombresVisita;
     }
 
-    public String getApellidos_visita() {
-        return apellidos_visita;
+    public String getApellidosVisita() {
+        return apellidosVisita;
     }
 
-    public void setApellidos_visita(String apellidos_visita) {
-        this.apellidos_visita = apellidos_visita;
-    }
-
-    public String getMotivo_ingreso() {
-        return motivo_ingreso;
-    }
-
-    public void setMotivo_ingreso(String motivo_ingreso) {
-        this.motivo_ingreso = motivo_ingreso;
+    public void setApellidosVisita(String apellidosVisita) {
+        this.apellidosVisita = apellidosVisita;
     }
 
     public String getPlaca() {
@@ -94,6 +101,14 @@ public class IngresoModel {
 
     public void setPlaca(String placa) {
         this.placa = placa;
+    }
+
+    public String getMotivoIngreso() {
+        return motivoIngreso;
+    }
+
+    public void setMotivoIngreso(String motivoIngreso) {
+        this.motivoIngreso = motivoIngreso;
     }
 
     public String getDireccionVisita() {
@@ -120,6 +135,14 @@ public class IngresoModel {
         this.fechaIngreso = fechaIngreso;
     }
 
+    public OffsetDateTime getFechaSalida() {
+        return fechaSalida;
+    }
+
+    public void setFechaSalida(OffsetDateTime fechaSalida) {
+        this.fechaSalida = fechaSalida;
+    }
+
     @Override
     public String toString() {
         return "IngresoModel{" +
@@ -127,13 +150,14 @@ public class IngresoModel {
                 ", tipoIngreso='" + tipoIngreso + '\'' +
                 ", tipoDocumento='" + tipoDocumento + '\'' +
                 ", numeroDocumento='" + numeroDocumento + '\'' +
-                ", nombres_visita='" + nombres_visita + '\'' +
-                ", apellidos_visita='" + apellidos_visita + '\'' +
+                ", nombresVisita='" + nombresVisita + '\'' +
+                ", apellidosVisita='" + apellidosVisita + '\'' +
                 ", placa='" + placa + '\'' +
-                ", motivo_ingreso='" + motivo_ingreso + '\'' +
+                ", motivoIngreso='" + motivoIngreso + '\'' +
                 ", direccionVisita='" + direccionVisita + '\'' +
                 ", observaciones='" + observaciones + '\'' +
                 ", fechaIngreso=" + fechaIngreso +
+                ", fechaSalida=" + fechaSalida +
                 '}';
     }
 }

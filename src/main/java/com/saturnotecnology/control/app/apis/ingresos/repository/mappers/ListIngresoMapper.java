@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.OffsetDateTime;
 
 @Component
 public class ListIngresoMapper implements RowMapper<ListIngresoModel> {
@@ -19,7 +20,9 @@ public class ListIngresoMapper implements RowMapper<ListIngresoModel> {
                 rs.getString("nombres_visita"),
                 rs.getString("apellidos_visita"),
                 rs.getString("placa"),
-                rs.getString("informacion_ingreso")
+                rs.getString("informacion_ingreso"),
+                rs.getObject("fecha_ingreso", OffsetDateTime.class),
+                rs.getObject("fecha_salida", OffsetDateTime.class)
         );
     }
 }

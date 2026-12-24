@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.time.OffsetDateTime;
 
 @Component
-public class IngresoMapper implements RowMapper<IngresoModel>{
+public class IngresoMapper implements RowMapper<IngresoModel> {
     @Override
     public IngresoModel mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new IngresoModel(
@@ -23,7 +23,8 @@ public class IngresoMapper implements RowMapper<IngresoModel>{
                 rs.getString("motivo_ingreso"),
                 rs.getString("direccion_visita"),
                 rs.getString("observaciones"),
-                rs.getObject("fecha_ingreso", OffsetDateTime.class)
+                rs.getObject("fecha_ingreso", OffsetDateTime.class),
+                rs.getObject("fecha_salida", OffsetDateTime.class)
         );
     }
 }
